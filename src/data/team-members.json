@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ahmed",
+    "name": "Ahmed",
+    "role": "Backend Developer",
+    "avatarColor": "#dce9ff"
+  },
+  {
+    "id": "sarah",
+    "name": "Sarah",
+    "role": "Frontend Developer",
+    "avatarColor": "#eee0ff"
+  },
+  {
+    "id": "omar",
+    "name": "Omar",
+    "role": "Full Stack Developer",
+    "avatarColor": "#d7f4eb"
+  },
+  {
+    "id": "mariam",
+    "name": "Mariam",
+    "role": "QA Engineer",
+    "avatarColor": "#fde6dc"
+  },
+  {
+    "id": "peter",
+    "name": "Peter",
+    "role": "Software Engineer",
+    "avatarColor": "#fdeebe"
+  }
+]
