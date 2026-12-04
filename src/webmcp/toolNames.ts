@@ -3,7 +3,6 @@ export const toolNames = {
   filterBoard: 'filter_board',
   clearBoardFilters: 'clear_board_filters',
   getTaskDetails: 'get_task_details',
-  createTask: 'create_task',
   updateTask: 'update_task',
   updateTaskStatus: 'update_task_status',
   assignTask: 'assign_task',

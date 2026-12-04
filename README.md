@@ -1,5 +1,7 @@
 # AgentBoard
 
+> **Workshop start branch:** `create_task` is intentionally removed, so the app registers **11 tools**. Rebuild it live with [docs/LIVE_CODING.md](docs/LIVE_CODING.md). The finished version is on `main`.
+
 **One workspace. Humans and AI agents working together.**
 
 AgentBoard is a browser-local task manager for a technical workshop. The same application services power the Kanban board, task editor, dashboard, and 12 native WebMCP tools.

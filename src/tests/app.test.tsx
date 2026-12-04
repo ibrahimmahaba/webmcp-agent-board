@@ -48,7 +48,7 @@ describe('application and tool registration', () => {
   it('shows and clears native tool-driven filters on the board after navigation', async () => {
     const { registered, execute } = fakeNativeRegistry();
     openApp('/dashboard');
-    await waitFor(() => expect(registered.size).toBe(12));
+    await waitFor(() => expect(registered.size).toBe(11));
     expect(screen.getByRole('heading', { name: 'Dashboard', level: 1 })).toBeVisible();
     await execute(toolNames.filterBoard, { priority: 'HIGH', status: 'TODO' });
     expect(await screen.findByRole('heading', { name: 'Kanban board', level: 1 })).toBeVisible();
@@ -60,7 +60,7 @@ describe('application and tool registration', () => {
     expect(screen.getAllByRole('article')).toHaveLength(3);
     await execute(toolNames.clearBoardFilters, {});
     expect(screen.getAllByRole('article')).toHaveLength(24);
-    expect(registered.size).toBe(12);
+    expect(registered.size).toBe(11);
   });
 
   it('moves cards in the rendered UI and re-registers exactly once when toggled', async () => {
@@ -68,7 +68,7 @@ describe('application and tool registration', () => {
     const { registered, execute } = fakeNativeRegistry();
     const view = openApp();
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: /WebMCP.*12 tools/ })).toBeVisible(),
+      expect(screen.getByRole('button', { name: /WebMCP.*11 tools/ })).toBeVisible(),
     );
     await execute(toolNames.updateTaskStatus, { taskId: 'DEV-001', status: 'DONE' });
     expect(
@@ -76,12 +76,12 @@ describe('application and tool registration', () => {
         name: 'DEV-001',
       }),
     ).toBeVisible();
-    await user.click(screen.getByRole('button', { name: /WebMCP.*12 tools/ }));
+    await user.click(screen.getByRole('button', { name: /WebMCP.*11 tools/ }));
     const toggle = screen.getByLabelText('Enable WebMCP Integration');
     await user.click(toggle);
     await waitFor(() => expect(registered.size).toBe(0));
     await user.click(toggle);
-    await waitFor(() => expect(registered.size).toBe(12));
+    await waitFor(() => expect(registered.size).toBe(11));
     expect(
       within(screen.getByText('Execution log').closest('details')!).getByText('update_task_status'),
     ).toBeVisible();

@@ -8,7 +8,6 @@ import { filterBoardTool } from './tools/board/filterBoard.tool';
 import { getSprintSummaryTool } from './tools/dashboard/getSprintSummary.tool';
 import { navigateToPageTool } from './tools/navigation/navigateToPage.tool';
 import { assignTaskTool } from './tools/tasks/assignTask.tool';
-import { createTaskTool } from './tools/tasks/createTask.tool';
 import { getTaskDetailsTool } from './tools/tasks/getTaskDetails.tool';
 import { getTasksTool } from './tools/tasks/getTasks.tool';
 import { updateTaskTool } from './tools/tasks/updateTask.tool';
@@ -44,7 +43,6 @@ export function WebMCPProvider({ children }: { children: ReactNode }) {
     useRegisteredTool(filterBoardTool(open), enabled),
     useRegisteredTool(clearBoardFiltersTool(open), enabled),
     useRegisteredTool(getTaskDetailsTool, enabled),
-    useRegisteredTool(createTaskTool, enabled),
     useRegisteredTool(updateTaskTool, enabled),
     useRegisteredTool(updateTaskStatusTool, enabled),
     useRegisteredTool(assignTaskTool, enabled),

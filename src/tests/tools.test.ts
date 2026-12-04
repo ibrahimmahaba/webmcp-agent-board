@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { getTasks, replaceBoardFilters } from '../services/boardService';
-import { getTask } from '../services/taskService';
+import { createTask, getTask } from '../services/taskService';
 import { useUIStore } from '../store/uiStore';
 import type { ToolOptions } from '../webmcp/defineTool';
 import { clearBoardFiltersTool } from '../webmcp/tools/board/clearBoardFilters.tool';
@@ -8,7 +8,6 @@ import { filterBoardTool } from '../webmcp/tools/board/filterBoard.tool';
 import { getSprintSummaryTool } from '../webmcp/tools/dashboard/getSprintSummary.tool';
 import { navigateToPageTool } from '../webmcp/tools/navigation/navigateToPage.tool';
 import { assignTaskTool } from '../webmcp/tools/tasks/assignTask.tool';
-import { createTaskTool } from '../webmcp/tools/tasks/createTask.tool';
 import { getTaskDetailsTool } from '../webmcp/tools/tasks/getTaskDetails.tool';
 import { getTasksTool } from '../webmcp/tools/tasks/getTasks.tool';
 import { updateTaskTool } from '../webmcp/tools/tasks/updateTask.tool';
@@ -47,15 +46,11 @@ describe('WebMCP tool adapters', () => {
     expect(useUIStore.getState().filters).toEqual({});
   });
 
-  it('creates a task hidden by existing filters, then updates and clears individual fields', async () => {
+  it('updates and clears individual fields of a new task without changing filters', async () => {
     replaceBoardFilters({ status: 'DONE' });
-    const created = await call(createTaskTool, {
-      title: 'A new bug',
-      type: 'BUG',
-      assigneeId: 'omar',
-      dueDate: '2030-03-17',
-    });
-    expect(created.output).toMatchObject({ data: { taskId: 'DEV-025', visibleOnBoard: false } });
+    expect(
+      createTask({ title: 'A new bug', type: 'BUG', assigneeId: 'omar', dueDate: '2030-03-17' }),
+    ).toMatchObject({ id: 'DEV-025' });
     expect(useUIStore.getState().filters).toEqual({ status: 'DONE' });
     const patched = await call(updateTaskTool, {
       taskId: 'DEV-025',
