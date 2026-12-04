@@ -126,6 +126,7 @@ Native Chrome verification covered discovery and execution of all 12 tools, incl
 - [WebMCP tutorial and registration](docs/WEBMCP_GUIDE.md)
 - [Workshop prompts](docs/DEMO_PROMPTS.md)
 - [15-minute exercises](docs/WORKSHOP_EXERCISES.md)
+- [Live coding `create_task` from the `workshop-start` branch](docs/LIVE_CODING.md)
 - [Troubleshooting and native and Inspector verification](docs/TROUBLESHOOTING.md)
 
 ## Official references
